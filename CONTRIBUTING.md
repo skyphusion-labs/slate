@@ -98,3 +98,13 @@ per-commit affirmation that you wrote the patch or otherwise have the right to s
 project's license. We use the DCO instead of a CLA. The name and email must be real and match the
 commit author; unsigned commits may be asked to amend with `git commit --amend -s` (or
 `git rebase --signoff` for a series) before merge.
+
+## Merging
+
+- `main` merges through a GitHub merge queue (squash). When your PR is approved and green,
+  use "Merge when ready" (add it to the queue).
+- Do not rebase or update an approved PR just to bring it up to date. The queue tests it on
+  the latest `main`.
+- The required checks (`ci` and `coverage`) run twice: on the PR, and on the queue's merge
+  group. If a merge group fails, it leaves the queue and `main` does not change.
+- An approval is required at the PR's head. A push after approval needs a new approval.
